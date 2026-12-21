@@ -914,7 +914,7 @@ const MAP_Y = lat => 31.8 - 0.6389 * (lat - 51.5074);
 function renderTracker(){
   document.getElementById('currentLoc').textContent = tracker.location;
   document.getElementById('currentDateTime').textContent = tracker.localDateTime;
-  
+
   document.getElementById('funFact').textContent = tracker.funFact;
   renderMap();
 }
