@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nishta Network</title>
+<title>Nishta Network — Inspire, Connect, Grow</title>
+<meta name="description" content="Festivals, activities, and community resources for Nishta Network.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -499,6 +500,22 @@
   .qr-actions{ display:flex; flex-direction:column; gap:8px; align-items:center; margin-top:10px; }
   .qr-actions .quiz-retry{ margin-top:0; }
   .qr-actions .qr-alt{ background:#fffaf0; color:var(--maroon-dark); border:2px solid var(--border); box-shadow:none; }
+
+/* A calmer, accessible visual system for every screen. */
+:root{--paper:#f5f5f7;--paper-dark:#fff;--ink:#1d1d1f;--ink-soft:#57575e;--maroon:#963d27;--maroon-dark:#702c1c;--mustard:#d48a45;--olive:#46634a;--teal:#386d65;--border:#e5e3df;--card-shadow:0 12px 35px rgba(31,27,24,.06)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f5f7;padding:24px;color:var(--ink)}
+.tv{max-width:1380px;border:0;border-radius:28px;background:transparent;padding:0}
+header{background:rgba(255,255,255,.85);border:1px solid #fff;border-radius:24px;padding:20px 24px;margin-bottom:22px;box-shadow:var(--card-shadow)}
+.brand h1,.clockbox .time,.card-title,.qc-title,.qp-title,#rulesView .rv-title,#pointsView .pv-title{font-family:inherit;letter-spacing:-.035em}
+.brand h1{font-size:22px;letter-spacing:-.04em}.brand .tagline{font-size:13px}.lion{width:48px;height:48px;box-shadow:none;background:#f7e9df;font-size:25px}
+.quote-bubble{background:#f7f6f4;border:0;border-radius:16px;padding:12px 16px}.quote-bubble .qtext{font-family:inherit;font-size:14px;line-height:1.35}.quote-bubble .qtext::after{content:none}.avatar{display:none}.photo-panel{width:64px;height:64px;border:0;box-shadow:none}
+.grid{gap:20px}.card{background:#fff;border:1px solid #ecebed;border-radius:24px;box-shadow:var(--card-shadow);padding:24px}.card-title{font-size:23px;font-weight:700;margin-bottom:16px}.section-note{font-size:13px;line-height:1.5;color:#57575e;margin:0 0 14px}a{color:#8b351f;text-underline-offset:3px}
+.event-row{background:#f8f8fa;border:0;border-radius:16px;box-shadow:none;margin-bottom:9px;padding:12px}.event-badge{border:0;border-radius:12px;background:#f3e8e2}.event-info .name{color:#1d1d1f}.event-info .sub{color:#57575e}
+.map-wrap{border:0;border-radius:18px;overflow:hidden}.tracker-info,.next-stop,.did-you-know{border:0;border-radius:14px}.live{background:#f3e8e2;color:#77341f;border:0;font-size:10px;letter-spacing:.04em}.footer-bar{gap:16px;margin-top:20px}.quiz-cta{background:#fff;border:1px solid #ecebed;border-radius:20px;box-shadow:var(--card-shadow);padding:20px}.qc-btn,.quiz-next,.quiz-retry{border:0;border-radius:999px;min-height:44px;box-shadow:none}.quiz-box{border:0;border-radius:24px;box-shadow:0 24px 80px #0003}.quiz-close{min-width:44px;min-height:44px}button{font-family:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1264bd;outline-offset:3px}#pointsView .pv-btn,#pointsView .pv-chip{min-width:44px;min-height:44px}#rulesView .rv-rule,#pointsView .pv-kid{border:1px solid #ecebed;background:#fff;box-shadow:var(--card-shadow)}
+@media(max-width:1000px){body{padding:14px}header{grid-template-columns:1fr auto}.quote-bubble{grid-column:1/-1;grid-row:2;justify-self:stretch}.header-side .photo-panel{display:none}.card{padding:20px}.footer-bar{text-align:left}}
+@media(max-width:520px){header{padding:16px}.brand h1{font-size:18px}.clockbox .time{font-size:15px}.clockbox .date{font-size:10px}.lion{width:40px;height:40px}.grid{gap:14px}.card-title{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -540,13 +557,13 @@
 
     <!-- UPCOMING EVENTS -->
     <div class="card col-events">
-      <div class="card-title">🗓️ Upcoming Events</div>
+      <div class="card-title">🗓️ Upcoming Festivals</div><p class="section-note">Dates from the <a href="https://www.baps.org/Calendar/2027/FestivalList.aspx" target="_blank" rel="noopener noreferrer">BAPS 2027 festival calendar</a>. Check local observances.</p>
       <div class="events-list" id="eventsList"></div>
     </div>
 
     <!-- SWAMISHRI LIVE TRACKER -->
     <div class="card">
-      <div class="card-title">📍 Swamishri Live Tracker <span class="live">LIVE</span></div>
+      <div class="card-title">📍 Vicharan <span class="live">LATEST REPORT</span></div>
       <div class="map-wrap">
         <img class="world-map" src="images/world-map.jpg" alt="World map">
         <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -559,8 +576,8 @@
         <div class="loc">📌 <span id="currentLoc">London, UK</span></div>
         <div class="meta" id="currentDateTime">May 22, 2025 · 10:30 AM local</div>
       </div>
-      <div class="next-stop">✈️ <span><b>Next stop:</b> <span id="nextStop">Ahmedabad (Oct 13–20) → Morbi (Oct 20 – Nov 4)</span></span></div>
-      <div class="did-you-know">💡 <span><b>Did you know?</b> <span id="funFact">Swamishri has visited over 60 countries to inspire millions.</span></span></div>
+      <div class="next-stop">↗ <span><a href="https://www.baps.org/vicharan" target="_blank" rel="noopener noreferrer">See the latest vicharan on BAPS.org</a></span></div>
+      <div class="did-you-know">ℹ️ <span id="funFact">This is a dated report, not a live location.</span></div>
     </div>
 
   </div>
@@ -593,7 +610,7 @@
   <!-- ============ SATSANG QUIZ MODAL ============ -->
   <div class="quiz-overlay" id="quizOverlay">
     <div class="quiz-box">
-      <button class="quiz-close" onclick="closeQuiz()">✕</button>
+      <button class="quiz-close" aria-label="Close quiz" onclick="closeQuiz()">✕</button>
       <div class="quiz-header">🎲 Satsang Quiz</div>
       <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quizProgress"></div></div>
 
@@ -698,31 +715,19 @@ function fmtRange(a, b){
 
 // ---- work out where Swamishri is today ----
 function computeTracker(){
-  const today = isoToday();
-  let i = 0;
-  vicharan.forEach((s, idx) => { if (s.start <= today) i = idx; });
-  const cur = vicharan[i];
-  const next = vicharan[i + 1] || null;
-  const next2 = vicharan[i + 2] || null;
-  const ended = today > vicharan[vicharan.length - 1].end;
-  const note = vicharanNotes[today];
-  tracker.cur = cur;
-  tracker.next = next;
-  tracker.location = cur.name;
-  tracker.localDateTime = ended
-    ? `Last announced stop: ${cur.short} (${fmtRange(cur.start, cur.end)})`
-    : `${note ? 'Today: ' + note + ' · ' : ''}${cur.short} vicharan · ${fmtRange(cur.start, cur.end)}`;
-  tracker.nextStop = next
-    ? `${next.short} (${fmtRange(next.start, next.end)})` + (next2 ? ` → ${next2.short} (${fmtRange(next2.start, next2.end)})` : '')
-    : 'To be announced. Check baps.org/vicharan';
-  tracker.funFact = ended ? NO_SCHEDULE_NOTE : cur.fact;
+  // Latest official report checked December 20, 2026. This is not a live feed.
+  tracker.cur = {name:'Gondal, India', short:'Gondal', lat:21.9619, lon:70.7923};
+  tracker.next = null;
+  tracker.location = 'Gondal, India';
+  tracker.localDateTime = 'Last reported December 19, 2026 · BAPS';
+  tracker.funFact = 'This is a dated report, not a live location. Follow the official BAPS link for updates.';
 }
 computeTracker();
 
 // ---- Header quote (top banner) ----
 const headerQuote = {
-  text: "Faith is not a feeling, it is a decision to trust.",
-  author: "— Mahant Swami Maharaj"
+  text: "A place to learn, connect, and grow together.",
+  author: "Welcome to Nishta Network"
 };
 
 // ---- Upcoming Events ----
@@ -909,7 +914,7 @@ const MAP_Y = lat => 31.8 - 0.6389 * (lat - 51.5074);
 function renderTracker(){
   document.getElementById('currentLoc').textContent = tracker.location;
   document.getElementById('currentDateTime').textContent = tracker.localDateTime;
-  document.getElementById('nextStop').textContent = tracker.nextStop;
+  
   document.getElementById('funFact').textContent = tracker.funFact;
   renderMap();
 }
@@ -951,7 +956,9 @@ function renderEvents(){
   const list = document.getElementById('eventsList');
   list.innerHTML = '';
   const today = isoToday();
-  events
+  const upcoming = events.filter(ev => ev.date >= today);
+  if (!upcoming.length) list.innerHTML = '<p class="section-note">No upcoming dates are available in this calendar. Visit the BAPS calendar for the latest information.</p>';
+  upcoming
     .filter(ev => ev.date >= today)                         // passed events disappear
     .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0)
     .slice(0, MAX_EVENTS)                                   // only the next 5
